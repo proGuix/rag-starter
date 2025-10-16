@@ -1,0 +1,21 @@
+services:
+  rag-ingest:
+    build:
+      context: .
+    command: ["python", "ingest.py"]
+    volumes:
+      - chroma_data:/app/chroma
+    env_file:
+      - .env
+
+  rag-query:
+    build:
+      context: .
+    entrypoint: ["python", "query.py"]
+    volumes:
+      - chroma_data:/app/chroma
+    env_file:
+      - .env
+
+volumes:
+  chroma_data:
